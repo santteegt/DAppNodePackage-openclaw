@@ -1,0 +1,13 @@
+{
+  "name": "moltbot.public.dappnode.eth",
+  "version": "0.1.0",
+  "description": "Moltbot - Your own personal AI assistant",
+  "type": "service",
+  "author": "santteegt",
+  "categories": ["Developer tools"],
+  "links": {
+    "ui": "http://terminal.moltbot.public.dappnode",
+    "homepage": "https://your-project-homepage-or-docs.io"
+  },
+  "license": "GPL-3.0"
+}

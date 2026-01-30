@@ -1,0 +1,17 @@
+version: "3.5"
+services:
+  gateway:
+    build:
+      context: ./app/gateway
+    image: gateway.moltbot.public.dappnode.eth:0.1.0
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+
+  terminal:
+    build:
+      context: ./app/terminal
+    image: terminal.moltbot.public.dappnode.eth:0.1.0
+    restart: unless-stopped
+    depends_on:
+      - gateway
