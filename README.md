@@ -1,6 +1,6 @@
-# Moltbot DAppNode Package
+# OpenClaw DAppNode Package
 
-DAppNode package that provides **Moltbot** (your personal AI assistant) with a web-based terminal so users can connect to the gateway and run CLI commands from the browser.
+DAppNode package that provides **OpenClaw** (your personal AI assistant) with a web-based terminal so users can connect to the gateway and run CLI commands from the browser.
 
 ## Architecture
 
@@ -8,7 +8,7 @@ The package runs two containers:
 
 | Service   | Role |
 |----------|------|
-| **gateway** | Terminal backend: WebSocket server + PTY (bash) via `node-pty`. Runs on Node 22 (Bookworm). Listens on port 3001. Later will also run the Moltbot gateway and daemon. |
+| **gateway** | Terminal backend: WebSocket server + PTY (bash) via `node-pty`. Runs on Node 22 (Bookworm). Listens on port 3001. Later will also run the OpenClaw gateway and daemon. |
 | **terminal** | Web UI: Vite + React + TypeScript + Tailwind, served by nginx. Exposes the app and proxies `/ws/terminal` to the gateway so the browser uses a single origin. |
 
 ```text
@@ -23,7 +23,7 @@ Browser  →  terminal (nginx)  →  static SPA + /ws/terminal
 ## Project structure
 
 ```text
-DAppNodePackage-moltbot/
+DAppNodePackage-openclaw/
 ├── docker-compose.yml       # Defines gateway + terminal services
 ├── dappnode_package.json    # DAppNode manifest (name, links.ui, etc.)
 ├── .nvmrc                   # Node 20.20.0 for local development
@@ -133,7 +133,7 @@ To work on the UI with hot reload while the gateway runs in Docker:
   dappnodesdk publish patch   # or minor / major
   ```
 
-- The UI link is set in `dappnode_package.json` under `links.ui` (e.g. `http://terminal.moltbot.public.dappnode`). DAppNode will resolve the actual hostname for the terminal service.
+- The UI link is set in `dappnode_package.json` under `links.ui` (e.g. `http://terminal.openclaw.public.dappnode`). DAppNode will resolve the actual hostname for the terminal service.
 
 ## License
 

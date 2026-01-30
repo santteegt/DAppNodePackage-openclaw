@@ -48,7 +48,7 @@ export function Terminal() {
     ws.binaryType = "arraybuffer";
 
     ws.onopen = () => {
-      term.writeln("\r\n\x1b[32mConnected to Moltbot gateway.\x1b[0m\r\n");
+      term.writeln("\r\n\x1b[32mConnected to OpenClaw gateway.\x1b[0m\r\n");
       fitAddon.fit();
     };
 

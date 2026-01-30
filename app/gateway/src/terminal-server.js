@@ -1,9 +1,9 @@
 /**
- * WebSocket + PTY terminal server for Moltbot.
+ * WebSocket + PTY terminal server for OpenClaw.
  * Spawns a bash PTY per connection and pipes I/O to the WebSocket.
  */
 import { WebSocketServer } from "ws";
-import pty from "node-pty";
+import pty from "@homebridge/node-pty-prebuilt-multiarch";
 
 const PORT = Number(process.env.PORT) || 3001;
 

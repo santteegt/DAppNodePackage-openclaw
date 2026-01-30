@@ -1,5 +1,9 @@
 # DAppNodeSDK release directories
-  build_*
-  releases.json
-  docker-compose-tmp.yml
-  
+build_*
+releases.json
+docker-compose-tmp.yml
+
+.env
+
+pnpm-lock.yaml
+node_modules
