@@ -1,0 +1,12 @@
+version: "2"
+fields:
+  - id: openclauGatewayToken
+    target:
+      type: environment
+      name: OPENCLAW_GATEWAY_TOKEN
+      service: gateway
+    title: OpenClaw Gateway Token
+    secret: true
+    required: false
+    description: >-
+      The token for the OpenClaw Gateway. If not provided, a random token will be generated.

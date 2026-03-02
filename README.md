@@ -29,9 +29,11 @@ DAppNodePackage-openclaw/
 ├── .nvmrc                   # Node 20.20.0 for local development
 ├── README.md                # This file
 ├── app/
-│   ├── gateway/             # Terminal backend container
-│   │   ├── Dockerfile       # node:22-bookworm, pnpm, WebSocket server
-│   │   ├── package.json     # node-pty, ws
+│   ├── gateway/             # Gateway container (WebSocket + OpenClaw)
+│   │   ├── Dockerfile       # node:22-bookworm, supervisord, WebSocket + OpenClaw
+│   │   ├── package.json     # node-pty, ws (WebSocket server)
+│   │   ├── supervisord.conf
+│   │   ├── entrypoint.sh
 │   │   └── src/
 │   │       └── terminal-server.js
 │   └── terminal/            # Web UI container

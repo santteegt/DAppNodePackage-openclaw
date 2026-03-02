@@ -3,11 +3,39 @@
   "version": "0.1.0",
   "description": "OpenClaw - Your own personal AI assistant",
   "type": "service",
+  "mainService": "gateway",
   "author": "santteegt",
-  "categories": ["Developer tools"],
+  "upstream": [
+    {
+      "repo": "openclaw/openclaw",
+      "version": "v2026.2.25",
+      "arg": "UPSTREAM_VERSION"
+    }
+  ],
+  "categories": ["Developer tools", "AI"],
+  "keywords": ["openclaw", "ai", "assistant"],
   "links": {
+    "homepage": "",
     "ui": "http://terminal.openclaw.public.dappnode",
-    "homepage": "https://your-project-homepage-or-docs.io"
+    "gateway": "http://gateway.openclaw.public.dappnode:18789",
+    "docs": "https://docs.openclaw.ai"
   },
-  "license": "GPL-3.0"
+  "license": "GPL-3.0",
+  "backup": [
+    {
+      "name": "openclaw-home",
+      "path": "/home/node/",
+      "service": "gateway"
+    },
+    {
+      "name": "openclaw-config",
+      "path": "/home/node/.openclaw",
+      "service": "gateway"
+    },
+    {
+      "name": "ssh-config",
+      "path": "/home/node/.ssh",
+      "service": "gateway"
+    }
+  ]
 }

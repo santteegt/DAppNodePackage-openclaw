@@ -3,12 +3,21 @@ services:
   gateway:
     build:
       context: ./app/gateway
+      args:
+        UPSTREAM_VERSION: 2026.2.25
     image: gateway.openclaw.public.dappnode.eth:0.1.0
     restart: unless-stopped
     ports:
       - "3001:3001"
+      - "18789:18789"
+      - "18790:18790"
+      - "18793:18793"
+      - "18792:18792"
     environment:
-      - HOME=/app
+      HOME: /home/node
+      OPENCLAW_GATEWAY_TOKEN: ""
+    volumes:
+      - openclaw:/home/node
 
   terminal:
     build:
@@ -19,3 +28,6 @@ services:
       - gateway
     environment:
       - VITE_TERMINAL_WS_URL=ws://gateway.openclaw.public.dappnode.eth:3001
+
+volumes:
+  openclaw: {}

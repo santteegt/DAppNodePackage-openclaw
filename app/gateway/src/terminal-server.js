@@ -17,7 +17,7 @@ wss.on("connection", (ws) => {
     name: "xterm-256color",
     cols: 80,
     rows: 24,
-    cwd: process.env.HOME || "/",
+    cwd: process.env.HOME || "/app",
     env: process.env,
   });
 
