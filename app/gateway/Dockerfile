@@ -84,6 +84,19 @@ RUN echo 'eval "$(/home/node/.linuxbrew/bin/brew shellenv)"' >> /home/node/.bash
     chown node:node /home/node/.bashrc
 
 # ================================
+# Clawport
+# ================================
+# NOTICE: we change to user 'node' to avoid permission issues
+USER node
+ARG CLAWPORT_UPSTREAM_VERSION
+RUN npm install -g clawport-ui@${CLAWPORT_UPSTREAM_VERSION}
+RUN printf '%s\n' \
+      'WORKSPACE_PATH=/home/node/.openclaw/workspace' \
+      'OPENCLAW_BIN=/usr/local/bin/openclaw' \
+      'OPENCLAW_GATEWAY_TOKEN=${OPENCLAW_GATEWAY_TOKEN}' \
+      > /home/node/.npm-global/lib/node_modules/clawport-ui/.env.production
+
+# ================================
 # WebSocket server (/app/websocket)
 # ================================
 # NOTICE: we change to user 'node' to avoid permission issues
@@ -108,5 +121,8 @@ RUN chmod +x /entrypoint.sh
 RUN chown -R node:node /app
 
 EXPOSE 3001
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+  CMD curl -f http://localhost:18789/health || exit 1
 
 ENTRYPOINT ["/entrypoint.sh"]

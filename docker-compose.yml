@@ -4,18 +4,22 @@ services:
     build:
       context: ./app/gateway
       args:
-        UPSTREAM_VERSION: 2026.2.25
+        UPSTREAM_VERSION: 2026.4.14
+        CLAWPORT_UPSTREAM_VERSION: 0.8.9
     image: gateway.openclaw.public.dappnode.eth:0.1.0
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
     ports:
       - "3001:3001"
+      - "3002:3002"
       - "18789:18789"
       - "18790:18790"
       - "18793:18793"
       - "18792:18792"
     environment:
       HOME: /home/node
-      OPENCLAW_GATEWAY_TOKEN: ""
+      OPENCLAW_GATEWAY_TOKEN: 9c920a1e873b3882e6fb0bd56a2ce929f196e914706f749b
     volumes:
       - openclaw:/home/node
 
@@ -29,5 +33,30 @@ services:
     environment:
       - VITE_TERMINAL_WS_URL=ws://gateway.openclaw.public.dappnode.eth:3001
 
+  cognee:
+    image: cognee/cognee:1.0.0
+    ports:
+      - "8000:8000"
+      - "3000:3000"
+    environment:
+      LLM_PROVIDER: custom
+      LLM_MODEL: openrouter/moonshotai/kimi-k2.5
+      LLM_ENDPOINT: https://openrouter.ai/api/v1
+      LLM_API_KEY:
+      EMBEDDING_PROVIDER: openai
+      EMBEDDING_MODEL: openai/text-embedding-3-large
+      EMBEDDING_API_KEY:
+      EMBEDDING_DIMENSIONS: 3072
+    volumes:
+      - cognee_data:/app/cognee/.cognee_system
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
 volumes:
   openclaw: {}
+  cognee_data: {}

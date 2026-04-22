@@ -4,12 +4,23 @@
   "description": "OpenClaw - Your own personal AI assistant",
   "type": "service",
   "mainService": "gateway",
+  "architectures": ["linux/amd64"],
   "author": "santteegt",
   "upstream": [
     {
       "repo": "openclaw/openclaw",
-      "version": "v2026.2.25",
+      "version": "2026.4.14",
       "arg": "UPSTREAM_VERSION"
+    },
+    {
+      "repo": "JohnRiceML/clawport-ui",
+      "version": "0.8.9",
+      "arg": "CLAWPORT_UPSTREAM_VERSION"
+    },
+    {
+      "repo": "cognee/cognee",
+      "version": "1.0.0",
+      "arg": "COGNEE_UPSTREAM_VERSION"
     }
   ],
   "categories": ["Developer tools", "AI"],
@@ -20,7 +31,30 @@
     "gateway": "http://gateway.openclaw.public.dappnode:18789",
     "docs": "https://docs.openclaw.ai"
   },
-  "license": "GPL-3.0",
+  "license": "Apache-2.0",
+  "requirements": {
+    "minimumDappnodeVersion": "0.2.50"
+  },
+  "exposable": [
+    {
+      "name": "OpenClaw Web UI",
+      "description": "OpenClaw gateway web interface",
+      "serviceName": "gateway",
+      "port": 18789
+    },
+    {
+      "name": "OpenClaw Bridge API",
+      "description": "OpenClaw bridge API for external integrations",
+      "serviceName": "gateway",
+      "port": 18790
+    }
+  ],
+  "globalEnvs": [
+    {
+      "envs": ["DOMAIN"],
+      "services": ["gateway"]
+    }
+  ],
   "backup": [
     {
       "name": "openclaw-home",

@@ -8,3 +8,5 @@ docker-compose-tmp.yml
 pnpm-lock.yaml
 node_modules
 dist/
+
+*.tsbuildinfo

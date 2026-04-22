@@ -1,6 +1,6 @@
 version: "2"
 fields:
-  - id: openclauGatewayToken
+  - id: openclawGatewayToken
     target:
       type: environment
       name: OPENCLAW_GATEWAY_TOKEN
@@ -10,3 +10,55 @@ fields:
     required: false
     description: >-
       The token for the OpenClaw Gateway. If not provided, a random token will be generated.
+
+  - id: llmApiKey
+    target:
+      type: environment
+      name: LLM_API_KEY
+      service: cognee
+    title: LLM Provider API Key
+    secret: true
+    required: true
+    description: >-
+      The API key for the LLM provider
+
+  - id: embeddingApiKey
+    target:
+      type: environment
+      name: EMBEDDING_API_KEY
+      service: cognee
+    title: Embedding Provider API Key
+    secret: true
+    required: true
+    description: >-
+      The API key for the embedding provider
+
+  - id: llmModel
+    target:
+      type: environment
+      name: LLM_MODEL
+      service: cognee
+    title: LLM Model
+    required: false
+    description: >-
+      The model to use for the LLM provider
+  
+  - id: embeddingModel
+    target:
+      type: environment
+      name: EMBEDDING_MODEL
+      service: cognee
+    title: Embedding Model
+    required: false
+    description: >-
+      The model to use for the embedding provider
+
+  - id: embeddingDimensions
+    target:
+      type: environment
+      name: EMBEDDING_DIMENSIONS
+      service: cognee
+    title: Embedding Dimensions
+    required: false
+    description: >-
+      The dimensions of the embedding model

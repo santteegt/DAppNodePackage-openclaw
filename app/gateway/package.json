@@ -8,6 +8,8 @@
   },
   "dependencies": {
     "@homebridge/node-pty-prebuilt-multiarch": "^0.13.1",
+    "express": "^5.1.0",
+    "json5": "^2.2.3",
     "ws": "^8.18.0"
   }
 }

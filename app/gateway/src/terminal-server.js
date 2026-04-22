@@ -1,15 +1,23 @@
 /**
  * WebSocket + PTY terminal server for OpenClaw.
  * Spawns a bash PTY per connection and pipes I/O to the WebSocket.
+ * Also serves the Config REST API on the same port via Express.
  */
+import http from "node:http";
+import express from "express";
 import { WebSocketServer } from "ws";
 import pty from "@homebridge/node-pty-prebuilt-multiarch";
+import configRouter from "./config-api.js";
 
 const PORT = Number(process.env.PORT) || 3001;
 
-const wss = new WebSocketServer({ port: PORT }, () => {
-  console.log(`Terminal WebSocket server listening on port ${PORT}`);
-});
+const app = express();
+app.use(express.json());
+app.use("/api", configRouter);
+
+const server = http.createServer(app);
+
+const wss = new WebSocketServer({ server });
 
 wss.on("connection", (ws) => {
   const shell = process.env.SHELL || "bash";
@@ -52,4 +60,8 @@ wss.on("connection", (ws) => {
   ws.on("error", () => {
     ptyProcess.kill();
   });
+});
+
+server.listen(PORT, () => {
+  console.log(`Gateway (HTTP + WebSocket) listening on port ${PORT}`);
 });
