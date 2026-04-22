@@ -17,6 +17,7 @@ services:
       - "18790:18790"
       - "18793:18793"
       - "18792:18792"
+      - "8080:8080"
     environment:
       HOME: /home/node
       OPENCLAW_GATEWAY_TOKEN: 9c920a1e873b3882e6fb0bd56a2ce929f196e914706f749b
