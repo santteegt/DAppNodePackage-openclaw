@@ -120,7 +120,7 @@ RUN chmod +x /entrypoint.sh
 # Allow supervisord to run websocket and openclaw as user 'node'
 RUN chown -R node:node /app
 
-EXPOSE 3001
+EXPOSE 3001 8080
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
   CMD curl -f http://localhost:18789/health || exit 1
