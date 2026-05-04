@@ -8,7 +8,8 @@ OPENCLAW_CONFIG="$OPENCLAW_DIR/openclaw.json"
 mkdir -p "$OPENCLAW_DIR/workspace" \
          "$OPENCLAW_DIR/sessions" \
          "$OPENCLAW_DIR/canvas" \
-         "$OPENCLAW_DIR/cron"
+         "$OPENCLAW_DIR/cron" \
+         "$OPENCLAW_DIR/static"
 
 # # ── 2. Seed / merge openclaw.json with DAppNode-safe defaults ──
 # DEFAULTS='{
